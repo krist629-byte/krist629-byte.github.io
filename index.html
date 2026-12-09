@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luca DAVID — Portfolio BTS SIO SLAM</title>
+  <meta name="description" content="Portfolio de Luca DAVID, étudiant développeur en BTS SIO option SLAM : compétences, réalisations, veille technologique et contacts.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="claude:search" content="Portfolio d'un étudiant développeur en BTS SIO option SLAM, avec une page d'accueil et un menu de cinq tuiles qui ouvrent chaque partie : à propos, compétences, réalisations, veille et contacts. Style sobre et technique, accent rouge, thème clair ou sombre, transition façon Matrix entre les pages et easter eggs cachés.">
+
+  <!-- Open Graph de base -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Luca DAVID — Portfolio BTS SIO SLAM">
+  <meta property="og:description" content="Étudiant développeur en BTS SIO, option SLAM : compétences, réalisations, veille et contacts.">
+  <!-- À PERSONNALISER : adresse publique du site ({{URL_SITE}} non renseignée).
+       Décommenter et remplacer l'URL quand le site sera en ligne.
+  <meta property="og:url" content="https://votre-site.example/">
+  <meta property="og:image" content="https://votre-site.example/apercu.png">
+  -->
+
+  <!-- Polices : Inter (texte) et JetBrains Mono (étiquettes, numéros, code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Données structurées : uniquement les informations du contenu fourni.
+       À PERSONNALISER : ajouter "url" (adresse du site) et le lien GitHub dans "sameAs" quand ils existeront. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Luca DAVID",
+    "jobTitle": "Étudiant en BTS SIO, option SLAM",
+    "description": "Je conçois des applications web et logicielles, de la base de données jusqu'à l'interface, avec un goût prononcé pour le code propre et bien structuré.",
+    "email": "mailto:luca68514@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/luca-david-07926b3b3/"],
+    "knowsLanguage": ["fr", "en"],
+    "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "PHP", "Symfony", "Python", "API REST", "C#", ".NET", "Java", "POO", "SQL", "MySQL", "Merise / UML", "Git", "VS Code"]
+  }
+  </script>
+
+  <!-- Script exécuté AVANT l'affichage : classe "js" (amélioration progressive)
+       et thème mémorisé, pour éviter tout flash de mauvais thème. -->
+<script>
+    (function () {
+      var racine = document.documentElement;
+      racine.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) { /* stockage indisponible */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      racine.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    /* =========================================================
+       1. VARIABLES (thèmes clair et sombre)
+       ========================================================= */
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1a1d23;
+      --muted: #5f6673;
+      --border: #e3e6eb;
+      --accent: #c41e2f;
+      --accent-pale: #fdeaec;
+      --on-accent: #ffffff;
+      --header-bg: rgba(247, 248, 250, 0.78);
+      --green: #1fb85a;          /* vert « terminal » : réservé aux easter eggs */
+      --terminal-bg: #0f1115;    /* fond des eggs et du terminal (contraste du vert ≥ 4,5:1) */
+      --radius: 12px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --container: 1160px;
+      --gutter: clamp(16px, 4vw, 32px);
+      color-scheme: light;
+    }
+    /* Thème sombre choisi (attribut posé par le script du <head>) */
+    :root[data-theme="dark"] {
+      --bg: #0f1115;
+      --card: #171a20;
+      --text: #e8eaee;
+      --muted: #ffffff;
+      --border: #262a33;
+      --accent: #ff5c66;
+      --accent-pale: #3a191c;
+      --on-accent: #0f1115;
+      --header-bg: rgba(15, 17, 21, 0.78);
+      color-scheme: dark;
+    }
+    /* Sans JavaScript : on suit la préférence du système */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #0f1115; --card: #171a20; --text: #e8eaee; --muted: #ffffff;
+        --border: #262a33; --accent: #ff5c66; --accent-pale: #3a191c;
+        --on-accent: #0f1115; --header-bg: rgba(15, 17, 21, 0.78);
+        color-scheme: dark;
+      }
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+    p { margin: 0 0 1em; }
+    a { color: var(--accent); }
+    ul { margin: 0; }
+    img, svg { display: block; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .mono { font-family: var(--font-mono); }
+    .accent { color: var(--accent); }
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    /* Contour de focus bien visible */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    [tabindex="-1"]:focus { outline: none; }
+
+    /* Lien d'évitement « Aller au contenu » */
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 200;
+      background: var(--accent); color: var(--on-accent);
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Le contenu passe au-dessus des calques décoratifs (fond, aura) */
+    .site-header, main, .site-footer { position: relative; }
+    main, .site-footer { z-index: 2; }
+
+    /* =========================================================
+       3. CALQUES DÉCORATIFS (halo, fond animé, aura, crépitement)
+       ========================================================= */
+    /* Halo rouge doux en haut de page */
+    .halo {
+      position: absolute; top: 0; left: 0; right: 0; height: 520px; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+    }
+    /* Fond : symboles de code qui apparaissent / disparaissent */
+    .fond-code {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .fond-code span {
+      position: absolute; font-family: var(--font-mono); font-size: 13px; color: var(--accent);
+      opacity: 0; white-space: nowrap; animation: fondCode var(--duree, 5s) ease-in-out forwards;
+    }
+    @keyframes fondCode { 0% { opacity: 0; } 30%, 70% { opacity: .16; } 100% { opacity: 0; } }
+
+    /* Aura du curseur : halo flou derrière le contenu */
+    .aura {
+      position: fixed; left: 0; top: 0; width: 380px; height: 380px; margin: -190px 0 0 -190px;
+      border-radius: 50%; z-index: 1; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 68%);
+      filter: blur(24px); transition: opacity .3s ease; will-change: transform;
+    }
+    .aura.is-visible { opacity: 1; }
+    /* Calque du crépitement : au-dessus du contenu, sous l'en-tête, sans bloquer les clics */
+    .crepitement { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+    /* =========================================================
+       4. EN-TÊTE
+       ========================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+    .brand {
+      color: var(--text); text-decoration: none; font-size: 1.15rem; white-space: nowrap;
+    }
+    .brand .prenom { font-weight: 400; }
+    .brand .nom { font-weight: 800; letter-spacing: .12em; }
+    .badge {
+      font-family: var(--font-mono); font-size: .72rem; font-weight: 500;
+      color: var(--accent); background: var(--accent-pale);
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .theme-toggle {
+      margin-left: auto; position: relative; width: 42px; height: 42px; flex: none;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+      color: var(--text); cursor: pointer; display: grid; place-items: center;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-toggle svg { position: absolute; width: 20px; height: 20px; transition: transform .45s ease, opacity .3s ease; }
+    /* Icônes animées : la lune en thème clair, le soleil en thème sombre */
+    .icon-sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
+    :root[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(.4); }
+    :root[data-theme="dark"] .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+
+    /* =========================================================
+       5. PAGES / SECTIONS (affichage une par une avec JS)
+       ========================================================= */
+    .page { position: relative; padding-block: clamp(40px, 7vw, 80px); }
+    .js .page { display: none; }
+    .js .page.is-active { display: block; }
+    /* Sans JS : séparation entre les sections affichées les unes sous les autres */
+    html:not(.js) .page + .page { border-top: 1px solid var(--border); }
+
+    .section-title {
+      display: flex; align-items: center; gap: 14px;
+      font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); font-weight: 700; margin-bottom: 28px;
+    }
+    .section-title .num { font-family: var(--font-mono); color: var(--accent); font-size: .7em; font-weight: 500; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); min-width: 24px; }
+
+    .btn-retour {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px;
+      font-family: var(--font-mono); font-size: .85rem; color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 7px 14px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-retour:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Cartes génériques */
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: clamp(18px, 2.5vw, 26px); overflow: hidden;
+      transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+
+    /* Pastilles de technologies */
+    .pills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: var(--font-mono); font-size: .78rem; color: var(--accent); background: var(--accent-pale);
+      padding: 4px 10px; border-radius: 999px; line-height: 1.4;
+    }
+    .type-label { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); margin-bottom: 8px; }
+
+    /* =========================================================
+       6. ACCUEIL (intro + menu principal)
+       ========================================================= */
+    .intro { position: relative; padding: clamp(8px, 2vw, 24px) 0 8px; margin-bottom: clamp(40px, 6vw, 64px); --xray-bg: var(--bg); border-radius: var(--radius); }
+    .intro-hello { font-family: var(--font-mono); color: var(--accent); font-size: .95rem; margin-bottom: 14px; }
+    .intro h1 { font-size: clamp(2rem, 1.2rem + 3.6vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; max-width: 18ch; margin-bottom: 20px; }
+    /* Hauteur réservée : le texte complet (invisible) et le texte tapé occupent la même cellule */
+    .type-wrap { display: grid; }
+    .type-wrap > span { grid-area: 1 / 1; }
+    .type-ghost { visibility: hidden; }
+    .type-cursor {
+      display: inline-block; width: .08em; min-width: 3px; height: .95em; margin-left: .06em;
+      background: var(--accent); vertical-align: -0.1em; animation: clignote 1s steps(1) infinite;
+    }
+    @keyframes clignote { 50% { opacity: 0; } }
+    .intro-accroche { font-size: clamp(1.05rem, .95rem + .5vw, 1.25rem); color: var(--muted); max-width: 60ch; }
+
+    .menu-grid { list-style: none; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile {
+      display: flex; flex-direction: column; gap: 10px; height: 100%;
+      color: var(--text); text-decoration: none;
+    }
+    .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 28px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
+    .tile-icon { width: 30px; height: 30px; color: var(--accent); }
+    .tile-num { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); }
+    .tile h3 { font-size: 1.1rem; }
+    .tile p { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; }
+    .tile-cta { font-family: var(--font-mono); font-size: .82rem; color: var(--accent); }
+    .tile-cta .fleche { display: inline-block; transition: transform .25s ease; }
+    .tile:hover .fleche, .tile:focus-visible .fleche { transform: translateX(6px); }
+
+    /* =========================================================
+       7. À PROPOS
+       ========================================================= */
+    .about-grid { display: grid; gap: 24px; align-items: start; }
+    .about-text p { color: var(--text); max-width: 65ch; }
+    .infos dl { margin: 0; display: grid; gap: 14px; }
+    .infos dt { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); }
+    .infos dd { margin: 2px 0 0; font-weight: 500; }
+
+    /* =========================================================
+       8. COMPÉTENCES
+       ========================================================= */
+    .skills-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .skills-grid h3 { font-size: 1.05rem; margin-bottom: 14px; }
+
+    /* =========================================================
+       9. RÉALISATIONS (cartes + détails dépliables)
+       ========================================================= */
+    .projects-grid { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
+    .projet h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .projet > p { color: var(--muted); }
+    .projet .pills { margin-bottom: 16px; }
+    .projet details { border-top: 1px solid var(--border); padding-top: 12px; }
+    .projet summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: var(--font-mono); font-size: .85rem; color: var(--accent); padding: 4px 0;
+    }
+    .projet summary::-webkit-details-marker { display: none; }
+    .chevron { width: 16px; height: 16px; transition: transform .3s ease; flex: none; }
+    .projet details[open] .chevron { transform: rotate(180deg); }
+    .details-body { padding-top: 12px; animation: apparition .35s ease; }
+    @keyframes apparition { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .details-body h4 { font-size: .9rem; margin: 14px 0 6px; }
+    .details-body h4:first-child { margin-top: 0; }
+    .details-body p, .details-body li { font-size: .92rem; color: var(--muted); }
+    .details-body ul { padding-left: 1.1em; }
+
+    /* =========================================================
+       10. VEILLE
+       ========================================================= */
+    .veille-intro { max-width: 70ch; margin-bottom: 24px; }
+    .veille-grid { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; margin-bottom: 16px; }
+    .veille-grid h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .veille-lead { color: var(--muted); }
+    .veille-item { margin-bottom: 14px; }
+    .veille-item h4 { font-size: .95rem; margin-bottom: 4px; }
+    .veille-item p { color: var(--muted); font-size: .93rem; margin: 0; }
+    .veille-card .pills { margin-top: 18px; }
+    .outils h3 { font-size: 1.05rem; margin-bottom: 14px; }
+
+    /* =========================================================
+       11. CONTACTS
+       ========================================================= */
+    .contact-card { max-width: 760px; }
+    .contact-card > p { font-size: 1.08rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+      padding: 11px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem;
+      overflow-wrap: anywhere; transition: border-color .2s, color .2s, background-color .2s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { color: var(--on-accent); filter: brightness(1.08); }
+    .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; border-style: dashed; }
+    .btn[aria-disabled="true"]:hover { color: var(--text); border-color: var(--border); }
+
+    /* =========================================================
+       12. PIED DE PAGE
+       ========================================================= */
+    .site-footer { border-top: 1px solid var(--border); padding-block: 28px; text-align: center; color: var(--muted); font-size: .9rem; }
+    .site-footer p { margin: 0; }
+
+    /* =========================================================
+       13. RAYON X (code HTML du bloc dans un cercle autour du curseur)
+       ========================================================= */
+    .xray-layer {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+      background: var(--xray-bg, var(--card)); color: var(--accent);
+      font-family: var(--font-mono); font-size: 11px; line-height: 1.45; padding: 10px;
+      white-space: pre-wrap; word-break: break-all; opacity: 0; transition: opacity .2s ease;
+      -webkit-mask-image: radial-gradient(circle 105px at var(--mx, -999px) var(--my, -999px), #000 55%, transparent 100%);
+      mask-image: radial-gradient(circle 105px at var(--mx, -999px) var(--my, -999px), #000 55%, transparent 100%);
+    }
+    .xray.xray-on .xray-layer { opacity: 1; }
+
+    /* =========================================================
+       14. EASTER EGGS (symboles verts, compteur, terminal)
+       ========================================================= */
+    .egg {
+      font-family: var(--font-mono); font-size: .8rem; font-weight: 700; line-height: 1;
+      color: var(--green); background: var(--terminal-bg); border: 1px solid var(--green);
+      border-radius: 6px; min-width: 30px; height: 30px; padding: 0 6px; cursor: pointer;
+      display: inline-grid; place-items: center; z-index: 5;
+      transition: opacity .3s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .egg:hover { transform: scale(1.1); box-shadow: 0 0 12px color-mix(in srgb, var(--green) 60%, transparent); }
+    .egg.is-found { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+    /* Eggs « de fond » : discrets, dans un coin de la section */
+    .egg-fond { position: absolute; top: clamp(40px, 7vw, 80px); right: var(--gutter); opacity: .55; }
+    .egg-fond:hover, .egg-fond:focus-visible { opacity: 1; }
+    /* Eggs « de bloc » : invisibles jusqu'à ce que le curseur approche (< 100 px) */
+    .egg-bloc { position: absolute; right: 12px; bottom: 12px; opacity: 0; }
+    .egg-bloc.is-near, .egg-bloc:focus-visible { opacity: 1; }
+    .egg-bloc.is-found.is-near { opacity: .45; }
+    .projet .egg-bloc { bottom: auto; top: 12px; }
+    /* Écran tactile : pas d'eggs « de bloc » */
+    .touch .egg-bloc { display: none; }
+    .egg-hint-wrap { margin-top: 18px; display: flex; align-items: center; gap: 10px; }
+    .egg-hint { width: 34px; height: 34px; font-size: 1rem; }
+    .egg-hint-wrap small { font-family: var(--font-mono); color: var(--muted); font-size: .78rem; }
+
+    /* Compteur « easter egg n/7 » (aria-live) */
+    .egg-toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 120; transform: translate(-50%, 20px);
+      max-width: calc(100% - 32px); background: var(--terminal-bg); color: var(--green);
+      border: 1px solid var(--green); border-radius: 10px; padding: 10px 16px;
+      font-family: var(--font-mono); font-size: .88rem; opacity: 0; pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease; text-align: center;
+    }
+    .egg-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Fenêtre terminal « Gros Nerd détecté » */
+    .terminal {
+      width: min(560px, calc(100% - 32px)); padding: 0; border: 1px solid var(--green);
+      border-radius: var(--radius); background: var(--terminal-bg); color: var(--green);
+      font-family: var(--font-mono); box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    }
+    .terminal::backdrop { background: rgba(0, 0, 0, .6); }
+    .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #1f3a2a; }
+    .terminal-bar .dot { width: 11px; height: 11px; border-radius: 50%; background: #3a3f4b; }
+    .terminal-bar h2 { font-size: .9rem; font-weight: 700; margin-left: 6px; color: var(--green); }
+    .terminal-body { padding: 16px 18px 18px; font-size: .88rem; line-height: 1.7; }
+    .terminal-body p { margin: 0; overflow-wrap: anywhere; }
+    .terminal-body .cmd { color: #e8eaee; }
+    .terminal-exit {
+      margin-top: 16px; font-family: var(--font-mono); font-size: .88rem; cursor: pointer;
+      color: var(--terminal-bg); background: var(--green); border: 0; border-radius: 6px; padding: 7px 16px; font-weight: 700;
+    }
+    .terminal-exit:focus-visible { outline-color: var(--green); }
+
+    /* =========================================================
+       15. CANVAS DES TRANSITIONS (Matrix, Konami)
+       ========================================================= */
+    .matrix-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 100; display: none; }
+    .matrix-canvas.is-running { display: block; pointer-events: auto; cursor: wait; }  /* bloque les clics */
+    .konami-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; display: none; background: rgba(0, 0, 0, .35); }
+    .konami-canvas.is-running { display: block; }
+
+    /* =========================================================
+       16. RESPONSIVE (mobile d'abord)
+       ========================================================= */
+    @media (min-width: 640px) {
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 860px) {
+      .about-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .veille-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1080px) {
+      .menu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 400px) {
+      .brand { font-size: 1rem; }
+      .badge { font-size: .66rem; padding: 3px 7px; }
+      .header-inner { gap: 8px; }
+    }
+
+    /* =========================================================
+       17. MOUVEMENT RÉDUIT
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .aura, .crepitement, .fond-code { display: none !important; }
+      .type-cursor { display: none; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Calques décoratifs -->
+  <div class="halo" aria-hidden="true"></div>
+  <div class="fond-code" id="fond-code" aria-hidden="true"></div>
+  <div class="aura" id="aura" aria-hidden="true"></div>
+  <canvas class="crepitement" id="crepitement" aria-hidden="true"></canvas>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Luca DAVID — retour à l'accueil"><span class="prenom">Luca</span> <span class="nom">DAVID</span></a>
+      <span class="badge">BTS SIO SLAM</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="page container" id="accueil" aria-labelledby="titre-menu">
+      <div class="intro xray" id="intro">
+        <p class="intro-hello">&gt; Bonjour, je suis Luca DAVID</p>
+        <h1 id="titre-accueil" tabindex="-1">
+          <span class="sr-only">Étudiant développeur en BTS SIO, option SLAM.</span>
+          <span class="type-wrap" aria-hidden="true">
+            <span class="type-ghost">Étudiant développeur en <span class="accent">BTS SIO</span>, option SLAM.</span>
+            <span class="type-live" id="type-live">Étudiant développeur en <span class="accent">BTS SIO</span>, option SLAM.</span>
+          </span>
+        </h1>
+        <p class="intro-accroche">Je conçois des applications web et logicielles, de la base de données jusqu'à l'interface, avec un goût prononcé pour le code propre et bien structuré.</p>
+        <div class="egg-hint-wrap">
+          <button class="egg egg-hint" type="button" data-egg="1" aria-label="Indice : easter egg" title="Indice : 7 symboles verts se cachent dans ce portfolio">?</button>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="titre-menu"><span class="num">00.</span> Menu principal</h2>
+      <ul class="menu-grid">
+        <li>
+          <a class="card tile xray" href="#apropos">
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span class="tile-num">01.</span>
+            <h3>À propos</h3>
+            <p>Mon parcours, ma formation et ce que je recherche.</p>
+            <span class="tile-cta">Accéder <span class="fleche" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card tile xray" href="#competences">
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+            <span class="tile-num">02.</span>
+            <h3>Compétences</h3>
+            <p>Langages, frameworks et outils que je maîtrise.</p>
+            <span class="tile-cta">Accéder <span class="fleche" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card tile xray" href="#realisations">
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 12l-2 2 2 2M14 12l2 2-2 2"/></svg>
+            <span class="tile-num">03.</span>
+            <h3>Réalisations</h3>
+            <p>Mes projets, avec leur contexte et leurs détails.</p>
+            <span class="tile-cta">Accéder <span class="fleche" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card tile xray" href="#veille">
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+            <span class="tile-num">04.</span>
+            <h3>Veille</h3>
+            <p>L'IA au service du développement et le game-merging.</p>
+            <span class="tile-cta">Accéder <span class="fleche" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card tile xray" href="#contact">
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span class="tile-num">05.</span>
+            <h3>Contacts</h3>
+            <p>M'écrire, voir mes profils ou télécharger mon CV.</p>
+            <span class="tile-cta">Accéder <span class="fleche" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== 01. À PROPOS ===================== -->
+    <section class="page container" id="apropos" aria-labelledby="titre-apropos">
+      <a class="btn-retour" href="#accueil"><span aria-hidden="true">←</span> Retour au menu</a>
+      <button class="egg egg-fond" type="button" data-egg="2" aria-label="Easter egg">{ }</button>
+      <h2 class="section-title" id="titre-apropos" tabindex="-1"><span class="num">01.</span> À propos</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Actuellement en BTS Services Informatiques aux Organisations, spécialité Solutions Logicielles et Applications Métiers, je me forme au développement d'applications répondant aux besoins concrets des entreprises.</p>
+          <p>J'aime comprendre un problème, modéliser les données et livrer une solution fiable. Je m'intéresse particulièrement au développement web back-end, aux bases de données et aux bonnes pratiques (versionnement, tests, sécurité).</p>
+          <p>Je recherche un stage pour mettre en pratique mes compétences au sein d'une équipe de développement.</p>
+        </div>
+        <aside class="card infos xray" aria-label="Informations">
+          <dl>
+            <div><dt>Formation</dt><dd>BTS SIO — option SLAM</dd></div>
+            <div><dt>Statut</dt><dd>En recherche de stage</dd></div>
+            <div><dt>Langues</dt><dd>Français, Anglais</dd></div>
+            <div><dt>Centres d'intérêt</dt><dd>Open source, jeux vidéo, veille tech</dd></div>
+          </dl>
+          <button class="egg egg-bloc" type="button" data-egg="5" aria-label="Easter egg caché">$_</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== 02. COMPÉTENCES ===================== -->
+    <section class="page container" id="competences" aria-labelledby="titre-competences">
+      <a class="btn-retour" href="#accueil"><span aria-hidden="true">←</span> Retour au menu</a>
+      <button class="egg egg-fond" type="button" data-egg="3" aria-label="Easter egg">&lt;/&gt;</button>
+      <h2 class="section-title" id="titre-competences" tabindex="-1"><span class="num">02.</span> Compétences</h2>
+      <div class="skills-grid">
+        <article class="card xray">
+          <h3>Front-end</h3>
+          <ul class="pills"><li class="pill">HTML5</li><li class="pill">CSS3</li><li class="pill">JavaScript</li><li class="pill">Bootstrap</li></ul>
+        </article>
+        <article class="card xray">
+          <h3>Back-end</h3>
+          <ul class="pills"><li class="pill">PHP</li><li class="pill">Symfony</li><li class="pill">Python</li><li class="pill">API REST</li></ul>
+        </article>
+        <article class="card xray">
+          <h3>Applicatif</h3>
+          <ul class="pills"><li class="pill">C#</li><li class="pill">.NET</li><li class="pill">Java</li><li class="pill">POO</li></ul>
+        </article>
+        <article class="card xray">
+          <h3>Données &amp; outils</h3>
+          <ul class="pills"><li class="pill">SQL</li><li class="pill">MySQL</li><li class="pill">Merise / UML</li><li class="pill">Git</li><li class="pill">VS Code</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 03. RÉALISATIONS ===================== -->
+    <section class="page container" id="realisations" aria-labelledby="titre-realisations">
+      <a class="btn-retour" href="#accueil"><span aria-hidden="true">←</span> Retour au menu</a>
+      <h2 class="section-title" id="titre-realisations" tabindex="-1"><span class="num">03.</span> Réalisations</h2>
+      <div class="projects-grid">
+
+        <!-- Projet 1 -->
+        <article class="card projet xray">
+          <p class="type-label">Jeu vidéo · Projet personnel</p>
+          <h3>Création de mods</h3>
+          <p>Création de divers mods pour des jeux vidéo, afin de faciliter ou de modifier l'expérience du jeu de base.</p>
+          <ul class="pills"><li class="pill">Modding</li><li class="pill">Scripting</li><li class="pill">Jeu vidéo</li></ul>
+          <details>
+            <summary>Détails du projet <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="details-body">
+              <h4>Contexte</h4>
+              <p>Projet personnel né de ma passion pour le jeu vidéo : partir d'un jeu existant et en modifier le fonctionnement grâce aux outils de modding mis à disposition par la communauté ou l'éditeur.</p>
+              <h4>Objectifs</h4>
+              <ul><li>Faciliter certaines actions répétitives du jeu de base</li><li>Ajouter ou modifier des mécaniques de jeu</li><li>Proposer une expérience personnalisée aux joueurs.</li></ul>
+              <h4>Réalisation</h4>
+              <ul><li>Étude du fonctionnement interne du jeu et de son système de mods</li><li>Écriture de scripts pour modifier le comportement du jeu</li><li>Tests en jeu, correction des bugs et ajustements.</li></ul>
+              <h4>Compétences mobilisées</h4>
+              <ul><li>Lire et comprendre un code ou une documentation existante</li><li>Programmer et déboguer</li><li>Gérer les versions de ses fichiers.</li></ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Projet 3 -->
+        <article class="card projet xray">
+          <p class="type-label">Site web · Projet personnel</p>
+          <h3>Portfolio</h3>
+          <p>Ce site : une page responsive avec thème clair/sombre, navigation par menu et effets visuels, réalisée en HTML, CSS et JavaScript sans framework.</p>
+          <ul class="pills"><li class="pill">HTML</li><li class="pill">CSS</li><li class="pill">JavaScript</li><li class="pill">Responsive</li></ul>
+          <details>
+            <summary>Détails du projet <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="details-body">
+              <h4>Contexte</h4>
+              <p>Dans le cadre du BTS SIO, chaque étudiant présente ses compétences et ses réalisations à travers un portfolio en ligne.</p>
+              <h4>Objectifs</h4>
+              <ul><li>Présenter mon profil, mes réalisations et ma veille</li><li>Proposer un site sobre, lisible et adapté au mobile</li><li>Permettre de me contacter et de télécharger mon CV.</li></ul>
+              <h4>Réalisation</h4>
+              <ul><li>Fichier unique en HTML, CSS et JavaScript, sans framework</li><li>Mise en page responsive avec Grid et Flexbox</li><li>Navigation par menu, thème clair/sombre et onglets déroulants.</li></ul>
+              <h4>Compétences mobilisées</h4>
+              <ul><li>Intégration web HTML / CSS</li><li>Programmation JavaScript côté client</li><li>Conception d'une interface claire et accessible</li><li>Organisation et commentaire du code.</li></ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Projet 4 : Silicium (à compléter : type de projet, résumé, technologies, détails) -->
+        <style>
+          /* Lien vers le site d'un projet : bouton discret aux couleurs de l'accent */
+          .lien-projet{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:4px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--accent);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;text-decoration:none;transition:border-color .2s,transform .2s}
+          .lien-projet:hover{border-color:var(--accent);transform:translateY(-2px)}
+          .lien-projet svg{width:14px;height:14px}
+        </style>
+        <article class="card projet xray">
+          <p class="type-label">Site web</p>
+          <h3>Silicium</h3>
+          <p>Site web Silicium, consultable en ligne sur siliciumpc.fr.</p>
+          <a class="lien-projet" href="https://siliciumpc.fr" target="_blank" rel="noopener">Voir le site siliciumpc.fr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+          <!-- Easter egg n°6, déplacé ici depuis l'ancienne carte « Détecteur de contenus IA » -->
+          <button class="egg egg-bloc" type="button" data-egg="6" aria-label="Easter egg caché">01</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 04. VEILLE ===================== -->
+    <section class="page container" id="veille" aria-labelledby="titre-veille">
+      <a class="btn-retour" href="#accueil"><span aria-hidden="true">←</span> Retour au menu</a>
+      <button class="egg egg-fond" type="button" data-egg="4" aria-label="Easter egg">λ</button>
+      <h2 class="section-title" id="titre-veille" tabindex="-1"><span class="num">04.</span> Veille</h2>
+      <p class="veille-intro">Je suis l'évolution de l'intelligence artificielle appliquée au développement, et en particulier un usage récent et spectaculaire : le game-merging.</p>
+      <div class="veille-grid">
+        <article class="card veille-card xray">
+          <p class="type-label">Thème 01 · Intelligence artificielle</p>
+          <h3>L'IA au service du développeur</h3>
+          <p class="veille-lead">L'IA générative est passée de la simple autocomplétion à des agents capables de lire un projet entier, de modifier plusieurs fichiers et d'exécuter des tests.</p>
+          <div class="veille-item"><h4>Assistants et agents de code</h4><p>Intégrés à l'éditeur ou au terminal, ils écrivent, expliquent et corrigent du code à partir d'une consigne en langage naturel.</p></div>
+          <div class="veille-item"><h4>Évolution du métier</h4><p>Le développeur relit, teste et valide davantage : comprendre le code produit reste indispensable.</p></div>
+          <div class="veille-item"><h4>Enjeux</h4><p>Sécurité du code généré, protection des données, licences, et cadre légal européen avec l'AI Act.</p></div>
+          <ul class="pills"><li class="pill">LLM</li><li class="pill">Agents</li><li class="pill">AI Act</li></ul>
+        </article>
+        <article class="card veille-card xray">
+          <p class="type-label">Thème 02 · Jeu vidéo &amp; IA</p>
+          <h3>Le game-merging</h3>
+          <p class="veille-lead">Fusionner deux jeux différents pour qu'un personnage, une arme ou une règle de l'un apparaisse dans l'autre, en s'aidant d'agents IA pour écrire le code de liaison.</p>
+          <div class="veille-item"><h4>Port de contenu</h4><p>Un élément du jeu « invité » est recréé dans le jeu « hôte » via son système de mods ; le jeu d'origine n'a pas besoin de tourner.</p></div>
+          <div class="veille-item"><h4>Passerelle entre deux jeux</h4><p>Les deux jeux tournent en même temps et un adaptateur échange position, caméra, collisions ou entrées clavier.</p></div>
+          <div class="veille-item"><h4>Réimplémentation</h4><p>Une partie du jeu invité est reconstruite dans un nouveau moteur, ce qui demande de comprendre ses formats de données et sa logique.</p></div>
+          <div class="veille-item"><h4>Ce que ça m'apprend</h4><p>Interopérabilité, API, rétro-ingénierie… mais aussi les questions de droits d'auteur sur le code des jeux.</p></div>
+          <ul class="pills"><li class="pill">Modding</li><li class="pill">Interopérabilité</li><li class="pill">IA</li></ul>
+        </article>
+      </div>
+      <div class="card outils xray">
+        <h3>Outils de veille</h3>
+        <ul class="pills"><li class="pill">flux RSS</li><li class="pill">newsletters tech</li><li class="pill">YouTube</li><li class="pill">GitHub</li><li class="pill">Towards AI</li></ul>
+      </div>
+    </section>
+
+    <!-- ===================== 05. CONTACTS ===================== -->
+    <section class="page container" id="contact" aria-labelledby="titre-contact">
+      <a class="btn-retour" href="#accueil"><span aria-hidden="true">←</span> Retour au menu</a>
+      <h2 class="section-title" id="titre-contact" tabindex="-1"><span class="num">05.</span> Contacts</h2>
+      <div class="card contact-card xray">
+        <p>Une offre de stage, une question ou un projet ? N'hésitez pas à m'écrire, je réponds rapidement.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:luca68514@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            luca68514@gmail.com
+          </a>
+          <!-- À PERSONNALISER : lien GitHub ({{GITHUB_URL}} non renseigné).
+               Ajouter href="https://github.com/votre-profil" target="_blank" rel="noopener",
+               puis retirer role, aria-disabled et title. -->
+          <a class="btn" role="link" aria-disabled="true" title="Lien GitHub à ajouter">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/luca-david-07926b3b3/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+            LinkedIn<span class="sr-only"> (nouvel onglet)</span>
+          </a>
+          <!-- À PERSONNALISER : fichier du CV ({{CV_URL}} non renseigné).
+               Déposer le fichier CV_Luca_DAVID.pdf à côté de index.html, ou remplacer le href. -->
+          <a class="btn" href="CV_Luca_DAVID.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Télécharger mon CV
+          </a>
+        </div>
+        <button class="egg egg-bloc" type="button" data-egg="7" aria-label="Easter egg caché">#</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Luca DAVID — BTS SIO SLAM</p></div>
+  </footer>
+
+  <!-- Compteur des easter eggs (annoncé aux lecteurs d'écran) -->
+  <div class="egg-toast" id="egg-toast" role="status" aria-live="polite"></div>
+
+  <!-- Fenêtre terminal affichée quand les 7 easter eggs sont trouvés -->
+  <dialog class="terminal" id="terminal" aria-labelledby="terminal-titre">
+    <div class="terminal-bar">
+      <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+      <h2 id="terminal-titre">Gros Nerd détecté</h2>
+    </div>
+    <div class="terminal-body">
+      <p class="cmd">luca@portfolio: ~ $ ./easter_eggs --check</p>
+      <p>[OK] 7/7 easter eggs trouvés</p>
+      <p>&gt; Statut : Gros Nerd détecté</p>
+      <p>&gt; Merci d'avoir exploré ce portfolio jusque dans ses moindres recoins.</p>
+      <button class="terminal-exit" id="terminal-exit" type="button">exit</button>
+    </div>
+  </dialog>
+
+  <!-- Canvas des effets plein écran -->
+  <canvas class="matrix-canvas" id="matrix" aria-hidden="true"></canvas>
+  <canvas class="konami-canvas" id="konami" aria-hidden="true"></canvas>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================
+       1. OUTILS ET PRÉFÉRENCES
+       ========================================================= */
+    var racine = document.documentElement;
+    var mqReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var mqTactile = window.matchMedia('(hover: none), (pointer: coarse)');
+    var reduit = mqReduit.matches;
+    var tactile = mqTactile.matches;
+    if (tactile) racine.classList.add('touch');
+
+    // Caractères utilisés par les effets
+    var KATAKANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+    var GLYPHES_MATRIX = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ' + KATAKANA;
+    var GLYPHES_CODE = '01{}[]()<>/;=+*#$&|!?:_';
+
+    function hasard(min, max) { return min + Math.random() * (max - min); }
+    function choix(chaine) { return chaine.charAt(Math.floor(Math.random() * chaine.length)); }
+    // Lit une variable CSS du thème courant
+    function varCss(nom) { return getComputedStyle(racine).getPropertyValue(nom).trim(); }
+    // Prépare un canvas à la taille de l'écran (net sur écrans haute densité)
+    function dimensionner(canvas) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var l = racine.clientWidth, h = window.innerHeight;
+      canvas.width = Math.round(l * dpr); canvas.height = Math.round(h * dpr);
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, l: l, h: h };
+    }
+
+    /* =========================================================
+       2. THÈME CLAIR / SOMBRE (mémorisé dans localStorage)
+       ========================================================= */
+    var boutonTheme = document.getElementById('theme-toggle');
+    function majBoutonTheme() {
+      var sombre = racine.getAttribute('data-theme') === 'dark';
+      boutonTheme.setAttribute('aria-label', sombre ? 'Activer le thème clair' : 'Activer le thème sombre');
+    }
+    boutonTheme.addEventListener('click', function () {
+      var nouveau = racine.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      racine.setAttribute('data-theme', nouveau);
+      try { localStorage.setItem('theme', nouveau); } catch (e) { /* stockage indisponible */ }
+      majBoutonTheme();
+    });
+    majBoutonTheme();
+
+    /* =========================================================
+       3. RAYON X (préparé avant l'écriture du titre pour capturer le HTML d'origine)
+       ========================================================= */
+    function initRayonX() {
+      if (tactile) return;
+      document.querySelectorAll('.xray').forEach(function (bloc) {
+        var calque = document.createElement('div');
+        calque.className = 'xray-layer';
+        calque.setAttribute('aria-hidden', 'true');
+        // textContent : le code est affiché comme texte, jamais interprété
+        calque.textContent = bloc.outerHTML.replace(/\n\s*\n/g, '\n');
+        bloc.appendChild(calque);
+        bloc.addEventListener('mouseenter', function () { bloc.classList.add('xray-on'); });
+        bloc.addEventListener('mouseleave', function () { bloc.classList.remove('xray-on'); });
+        bloc.addEventListener('mousemove', function (e) {
+          var r = bloc.getBoundingClientRect();
+          calque.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          calque.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+    initRayonX();
+
+    /* =========================================================
+       4. TITRE EN MACHINE À ÉCRIRE
+       ========================================================= */
+    function machineAEcrire() {
+      var cible = document.getElementById('type-live');
+      if (!cible || reduit) return;
+      var morceaux = [
+        { texte: 'Étudiant développeur en ', classe: '' },
+        { texte: 'BTS SIO', classe: 'accent' },
+        { texte: ', option SLAM.', classe: '' }
+      ];
+      cible.textContent = '';
+      var curseur = document.createElement('span');
+      curseur.className = 'type-cursor';
+      var spans = morceaux.map(function (m) {
+        var s = document.createElement('span');
+        if (m.classe) s.className = m.classe;
+        cible.appendChild(s);
+        return s;
+      });
+      cible.appendChild(curseur);
+      var i = 0, j = 0;
+      (function taper() {
+        if (i >= morceaux.length) return;           // terminé : le curseur continue de clignoter
+        spans[i].textContent += morceaux[i].texte.charAt(j);
+        j++;
+        if (j >= morceaux[i].texte.length) { i++; j = 0; }
+        setTimeout(taper, hasard(35, 85));
+      })();
+    }
+    machineAEcrire();
+
+    /* =========================================================
+       5. TRANSITION « MATRIX » ENTRE DEUX PAGES
+       ========================================================= */
+    var canvasMatrix = document.getElementById('matrix');
+    function transitionMatrix(auMilieu, aLaFin) {
+      canvasMatrix.classList.add('is-running');
+      var d = dimensionner(canvasMatrix), ctx = d.ctx, L = d.l, H = d.h;
+      var taille = 18, nbCol = Math.ceil(L / taille), nbLig = Math.ceil(H / taille) + 1;
+      var fond = varCss('--bg'), accent = varCss('--accent'), texte = varCss('--text');
+      var DUREE_COUVRE = 400, DUREE_DEVOILE = 400; // ~0,8 s au total
+      var colonnes = [];
+      for (var c = 0; c < nbCol; c++) {
+        var depart = -hasard(0, H * 0.35);
+        var glyphes = [];
+        for (var g = 0; g < nbLig; g++) glyphes.push(choix(GLYPHES_MATRIX));
+        colonnes.push({
+          tete: depart,
+          vitesse: (H - depart) / hasard(DUREE_COUVRE * 0.55, DUREE_COUVRE),  // px par ms
+          queue: depart - hasard(0, H * 0.3),
+          vitesseQueue: 0,
+          glyphes: glyphes
+        });
+      }
+      ctx.font = '15px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      var t0 = performance.now(), precedent = t0, phase = 1, tChange = 0;
+
+      function dessiner(maintenant) {
+        var dt = Math.min(maintenant - precedent, 50);
+        precedent = maintenant;
+        ctx.clearRect(0, 0, L, H);
+        var toutCouvert = true, toutDevoile = true;
+        for (var c = 0; c < nbCol; c++) {
+          var col = colonnes[c], x = c * taille;
+          col.tete += col.vitesse * dt;
+          if (phase === 2) col.queue += col.vitesseQueue * dt;
+          if (col.tete < H) toutCouvert = false;
+          var haut = phase === 1 ? 0 : Math.max(0, col.queue);
+          var bas = Math.min(col.tete, H);
+          if (haut < H) toutDevoile = false;
+          if (bas <= haut) continue;
+          // Bande opaque qui recouvre la page
+          ctx.fillStyle = fond;
+          ctx.fillRect(x, haut, taille + 1, bas - haut);
+          // Caractères : tête vive, traînée qui pâlit
+          var ligneTete = Math.floor(col.tete / taille);
+          var debut = Math.floor(haut / taille), fin = Math.min(ligneTete, nbLig - 1);
+          for (var r = debut; r <= fin; r++) {
+            if (Math.random() < 0.04) col.glyphes[r] = choix(GLYPHES_MATRIX);
+            var distance = ligneTete - r;
+            if (distance === 0) { ctx.globalAlpha = 1; ctx.fillStyle = texte; }
+            else { ctx.globalAlpha = Math.max(0.12, 1 - distance / 18); ctx.fillStyle = accent; }
+            ctx.fillText(col.glyphes[r], x + taille / 2, r * taille);
+          }
+          ctx.globalAlpha = 1;
+        }
+        // Écran entièrement couvert : on change de page, puis on dévoile par le haut
+        if (phase === 1 && (toutCouvert || maintenant - t0 > DUREE_COUVRE + 150)) {
+          auMilieu();
+          phase = 2; tChange = maintenant;
+          colonnes.forEach(function (col) {
+            col.queue = Math.min(col.queue, 0);
+            col.vitesseQueue = (H - col.queue) / hasard(DUREE_DEVOILE * 0.55, DUREE_DEVOILE);
+          });
+        }
+        if (phase === 2 && (toutDevoile || maintenant - tChange > DUREE_DEVOILE + 150)) {
+          ctx.clearRect(0, 0, L, H);
+          canvasMatrix.classList.remove('is-running');
+          aLaFin();
+          return;
+        }
+        requestAnimationFrame(dessiner);
+      }
+      requestAnimationFrame(dessiner);
+    }
+
+    /* =========================================================
+       6. NAVIGATION PAR ANCRE (une section affichée à la fois)
+       ========================================================= */
+    var ROUTES = { apropos: 'À propos', competences: 'Compétences', realisations: 'Réalisations', veille: 'Veille', contact: 'Contacts' };
+    var TITRE_BASE = document.title;
+    var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+    var pageCourante = null, enTransition = false;
+
+    function routeDepuisAncre() {
+      var ancre = decodeURIComponent(location.hash.slice(1));
+      return Object.prototype.hasOwnProperty.call(ROUTES, ancre) ? ancre : 'accueil';
+    }
+    function afficher(id, deplacerFocus) {
+      pages.forEach(function (p) { p.classList.toggle('is-active', p.id === id); });
+      document.title = id === 'accueil' ? TITRE_BASE : ROUTES[id] + ' — Luca DAVID';
+      window.scrollTo(0, 0);
+      pageCourante = id;
+      if (deplacerFocus) {
+        var titre = id === 'accueil' ? document.getElementById('titre-accueil') : document.querySelector('#' + id + ' h2');
+        if (titre) titre.focus({ preventScroll: true });
+      }
+    }
+    // Page demandée en dernier : on ne dépend pas de l'URL, car certains lecteurs
+    // (dont l'aperçu Claude) ignorent les changements d'ancre faits par la page.
+    var demande = null;
+    function naviguer(idVoulu) {
+      var id = typeof idVoulu === 'string' ? idVoulu : routeDepuisAncre();
+      demande = id;
+      if (id === pageCourante || enTransition) return;
+      if (reduit) { afficher(id, true); return; }   // mouvement réduit : changement direct
+      enTransition = true;
+      transitionMatrix(function () { afficher(id, true); }, function () {
+        enTransition = false;
+        if (demande !== pageCourante) naviguer(demande); // navigation demandée pendant la transition
+      });
+    }
+
+    // Clic sur une tuile, un « Retour au menu » ou le nom : la page change directement,
+    // puis l'ancre est mise à jour si le navigateur l'accepte (pour le bouton précédent)
+    document.addEventListener('click', function (e) {
+      var lien = e.target.closest('a[href^="#"]');
+      if (!lien || lien.classList.contains('skip-link')) return;
+      var cible = lien.getAttribute('href').slice(1);
+      if (cible !== 'accueil' && !Object.prototype.hasOwnProperty.call(ROUTES, cible)) return;
+      e.preventDefault();
+      try { history.pushState(null, '', '#' + cible); } catch (err) { /* ancre refusée : sans gravité */ }
+      naviguer(cible);
+    });
+    window.addEventListener('hashchange', function () { naviguer(); });
+    window.addEventListener('popstate', function () { naviguer(); });
+    afficher(routeDepuisAncre(), false);   // premier affichage : sans transition
+
+    // « Aller au contenu » : donne le focus au contenu sans changer de page
+    document.querySelector('.skip-link').addEventListener('click', function (e) {
+      e.preventDefault();
+      var titre = pageCourante === 'accueil' ? document.getElementById('titre-accueil') : document.querySelector('#' + pageCourante + ' h2');
+      (titre || document.getElementById('contenu')).focus();
+    });
+
+    /* =========================================================
+       7. FOND ANIMÉ (chiffres, mots-clés, invites de commande)
+       ========================================================= */
+    var MOTS = ['if', 'else', 'return', 'class', 'const', 'let', 'function', 'while', 'for', 'import', 'public', 'void', 'null', 'true', 'SELECT', '=>', '{ }', '</>', '$ cd', '$ ls', '$ git push', 'C:\\>', 'C:\\> dir'];
+    function initFond() {
+      if (reduit) return;
+      var fondCode = document.getElementById('fond-code');
+      setInterval(function () {
+        if (document.hidden || fondCode.childElementCount > 26) return;
+        var s = document.createElement('span');
+        s.textContent = Math.random() < 0.35 ? String(Math.floor(hasard(0, 1000))) : MOTS[Math.floor(Math.random() * MOTS.length)];
+        s.style.left = hasard(0, 92) + '%';
+        s.style.top = hasard(2, 95) + '%';
+        var duree = hasard(3.5, 6.5);
+        s.style.setProperty('--duree', duree + 's');
+        fondCode.appendChild(s);
+        setTimeout(function () { s.remove(); }, duree * 1000 + 100);
+      }, 380);
+    }
+    initFond();
+
+    /* =========================================================
+       8. AURA DU CURSEUR + CRÉPITEMENT PERMANENT
+       ========================================================= */
+    var souris = { x: -999, y: -999, dedans: false };
+    function initAura() {
+      if (reduit || tactile) return;
+      var aura = document.getElementById('aura');
+      var canvas = document.getElementById('crepitement');
+      var d = dimensionner(canvas);
+      window.addEventListener('resize', function () { d = dimensionner(canvas); });
+      var particules = [];
+      document.addEventListener('mousemove', function (e) {
+        souris.x = e.clientX; souris.y = e.clientY;
+        if (!souris.dedans) { souris.dedans = true; aura.classList.add('is-visible'); }
+      });
+      document.documentElement.addEventListener('mouseleave', function () { souris.dedans = false; aura.classList.remove('is-visible'); });
+      (function boucle() {
+        var ctx = d.ctx;
+        ctx.clearRect(0, 0, d.l, d.h);
+        aura.style.transform = 'translate(' + souris.x + 'px,' + souris.y + 'px)';
+        // Nouvelles étincelles à chaque image, que la souris bouge ou non
+        if (souris.dedans) {
+          for (var n = 0; n < 2; n++) {
+            var angle = Math.random() * Math.PI * 2, rayon = hasard(10, 95);
+            particules.push({ x: souris.x + Math.cos(angle) * rayon, y: souris.y + Math.sin(angle) * rayon, vie: 0, max: hasard(25, 55), c: choix(GLYPHES_CODE + '0123456789'), dy: hasard(-0.4, 0.2) });
+          }
+        }
+        ctx.font = '12px "JetBrains Mono", monospace';
+        ctx.fillStyle = varCssCache.accent;
+        for (var i = particules.length - 1; i >= 0; i--) {
+          var p = particules[i];
+          p.vie++; p.y += p.dy;
+          if (p.vie > p.max) { particules.splice(i, 1); continue; }
+          var t = p.vie / p.max;
+          ctx.globalAlpha = (t < 0.2 ? t / 0.2 : 1 - (t - 0.2) / 0.8) * 0.75;
+          if (Math.random() < 0.08) p.c = choix(GLYPHES_CODE + '0123456789');  // le symbole « crépite »
+          ctx.fillText(p.c, p.x, p.y);
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(boucle);
+      })();
+    }
+    // Couleur d'accent mise en cache (mise à jour au changement de thème)
+    var varCssCache = { accent: varCss('--accent') };
+    new MutationObserver(function () { varCssCache.accent = varCss('--accent'); }).observe(racine, { attributes: true, attributeFilter: ['data-theme'] });
+    initAura();
+
+    /* =========================================================
+       9. EASTER EGGS
+       ========================================================= */
+    var TOTAL_EGGS = 7;
+    var trouves = {};
+    var toast = document.getElementById('egg-toast');
+    var terminal = document.getElementById('terminal');
+    var minuterieToast = null;
+
+    function afficherToast(message) {
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(minuterieToast);
+      minuterieToast = setTimeout(function () { toast.classList.remove('is-visible'); }, 3200);
+    }
+    function ouvrirTerminal() {
+      if (typeof terminal.showModal === 'function') terminal.showModal();
+      else terminal.setAttribute('open', '');
+      document.getElementById('terminal-exit').focus();
+    }
+    function fermerTerminal() {
+      if (typeof terminal.close === 'function') terminal.close(); else terminal.removeAttribute('open');
+    }
+    document.querySelectorAll('.egg').forEach(function (egg) {
+      egg.addEventListener('click', function () {
+        var id = egg.getAttribute('data-egg');
+        if (trouves[id]) return;
+        trouves[id] = true;
+        egg.classList.add('is-found');
+        egg.setAttribute('aria-label', 'Easter egg trouvé');
+        var n = Object.keys(trouves).length;
+        var message = 'easter egg ' + n + '/' + TOTAL_EGGS;
+        if (id === '1') message += ' — indice : d\'autres symboles verts se cachent dans les sections';
+        afficherToast(message);
+        if (n === TOTAL_EGGS) setTimeout(ouvrirTerminal, 900);
+      });
+    });
+    document.getElementById('terminal-exit').addEventListener('click', fermerTerminal);
+    // Clic à l'extérieur de la fenêtre (sur le fond du <dialog>)
+    terminal.addEventListener('click', function (e) {
+      var r = terminal.getBoundingClientRect();
+      var dehors = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (e.target === terminal && dehors) fermerTerminal();
+    });
+    // Échap : géré nativement par showModal ; repli pour les anciens navigateurs
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && terminal.hasAttribute('open')) fermerTerminal(); });
+
+    // Eggs « de bloc » : révélés quand le curseur s'approche à moins de 100 px
+    if (!tactile) {
+      var eggsBloc = Array.prototype.slice.call(document.querySelectorAll('.egg-bloc'));
+      var verifEnAttente = false;
+      document.addEventListener('mousemove', function (e) {
+        if (verifEnAttente) return;
+        verifEnAttente = true;
+        requestAnimationFrame(function () {
+          verifEnAttente = false;
+          eggsBloc.forEach(function (egg) {
+            if (!egg.offsetParent) return;   // section masquée
+            var r = egg.getBoundingClientRect();
+            var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            egg.classList.toggle('is-near', Math.sqrt(dx * dx + dy * dy) < 100);
+          });
+        });
+      });
+    }
+
+    /* =========================================================
+       10. KONAMI CODE : pluie Matrix rouge pendant 7 s
+       ========================================================= */
+    var SEQUENCE = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    var position = 0, konamiActif = false;
+    document.addEventListener('keydown', function (e) {
+      var touche = (e.key || '').toLowerCase();
+      if (touche === SEQUENCE[position]) {
+        position++;
+        if (position === SEQUENCE.length) { position = 0; lancerKonami(); }
+      } else {
+        position = touche === SEQUENCE[0] ? 1 : 0;
+      }
+    });
+    function lancerKonami() {
+      if (konamiActif) return;
+      if (reduit) { afficherToast('Konami code activé (animation désactivée : mouvement réduit)'); return; }
+      konamiActif = true;
+      var canvas = document.getElementById('konami');
+      canvas.classList.add('is-running');
+      var d = dimensionner(canvas), ctx = d.ctx;
+      var taille = 18, nbCol = Math.ceil(d.l / taille);
+      var gouttes = [];
+      for (var c = 0; c < nbCol; c++) gouttes.push({ y: -hasard(0, d.h), v: hasard(2, 7) });
+      var debut = performance.now();
+      ctx.font = '16px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      (function pluie(maintenant) {
+        // Effacement partiel : la traînée pâlit progressivement
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        ctx.fillRect(0, 0, d.l, d.h);
+        ctx.globalCompositeOperation = 'source-over';
+        for (var c = 0; c < nbCol; c++) {
+          var g = gouttes[c];
+          ctx.fillStyle = '#ffd6d9';                    // tête vive
+          ctx.fillText(choix(GLYPHES_MATRIX), c * taille + taille / 2, g.y);
+          ctx.fillStyle = '#ff2b3a';                    // corps rouge
+          ctx.fillText(choix(GLYPHES_MATRIX), c * taille + taille / 2, g.y - taille);
+          g.y += g.v;
+          if (g.y > d.h + taille && Math.random() > 0.95) g.y = -taille;
+        }
+        if (maintenant - debut < 7000) { requestAnimationFrame(pluie); }
+        else { ctx.clearRect(0, 0, d.l, d.h); canvas.classList.remove('is-running'); konamiActif = false; }
+      })(debut);
+    }
+  })();
+  </script>
+
+
+</body>
+</html>
